@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="BikeGuard.Test/BikeGuard.Test.csproj" Id="2a44925d-1b14-437f-b922-39be610f7030" />
   <Project Path="Final-Project-BikeGuard.csproj" />
 </Solution>

@@ -2,7 +2,6 @@
 
 public class Bicycle
 {
-
     public Guid Id { get; private set; }
     public string Brand { get; set; }
     public string Model { get; set; }
@@ -16,7 +15,6 @@ public class Bicycle
         Brand = brand;
         Model = model;
         Year = year;
-
     }
 
     public void Arm()
@@ -27,9 +25,7 @@ public class Bicycle
         { 
             IsArmed = true;
             Console.WriteLine("Bicycle is now armed.");
-        }
-
-       
+        }       
     }
     
     public void Disarm()
@@ -42,10 +38,4 @@ public class Bicycle
             Console.WriteLine("Bicycle is now disarmed.");
         }
     }
-
-
-
-
 }
-
-

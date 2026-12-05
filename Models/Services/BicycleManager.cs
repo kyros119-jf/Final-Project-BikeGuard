@@ -2,22 +2,20 @@
 {
     public class BicycleManager
     {
-        private List<Bicycle> bicycles;
+        private Dictionary<Guid, Bicycle> bicycles;
         public BicycleManager()
         {
-            bicycles = new List<Bicycle>();
+            bicycles = new Dictionary<Guid, Bicycle>();
         }
         public void AddBicycle(Bicycle bicycle)
         {
-            bicycles.Add(bicycle);
+            bicycles.Add(bicycle.Id, bicycle);
             Console.WriteLine($"Bicycle {bicycle.Brand} {bicycle.Model} added.");
         }
         public void RemoveBicycle(Guid id)
         {
-            var bicycle = bicycles.Find(bike => bike.Id == id);
-            if (bicycle != null)
+            if (bicycles.Remove(id, out Bicycle bicycle))
             {
-                bicycles.Remove(bicycle);
                 Console.WriteLine($"Bicycle {bicycle.Brand} {bicycle.Model} removed.");
             }
             else
@@ -27,7 +25,7 @@
         }
         public void ListBicycles()
         {
-            foreach (var bicycle in bicycles)
+            foreach (var bicycle in bicycles.Values)
             {
                 Console.WriteLine($"ID: {bicycle.Id}, Brand: {bicycle.Brand}, Model: {bicycle.Model}, Year: {bicycle.Year}, Armed: {bicycle.IsArmed}");
             }
