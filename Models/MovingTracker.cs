@@ -3,14 +3,14 @@ using System.Threading.Tasks;
 
 namespace Final_Project_BikeGuard.Models;
 
-  public class MovingTracker : ITracker 
+  public class MovingTracker : SimulatedTracker
   {
+
+    // The first reading is inside the safe zone. Later readings are outside.
     private bool hasSentFirstLocation;
 
-    public async Task<GpsLocation> GetCurrentLocationAsync()
+    protected override GpsLocation GetNextLocation()
     {
-        // Simulate getting the current GPS location
-        await Task.Delay(100); // Simulate some delay
         if (!hasSentFirstLocation)
         {
             hasSentFirstLocation = true;

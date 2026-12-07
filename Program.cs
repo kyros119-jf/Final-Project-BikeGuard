@@ -16,22 +16,39 @@ Console.WriteLine();
 manager.ListBicycles();
 
 Console.WriteLine();
+Console.WriteLine("Choose a bike to track:");
+Console.WriteLine($"1. {gt.Brand} {gt.Model}");
+Console.WriteLine($"2. {trek.Brand} {trek.Model}");
 
-var safeZone = new SafeZone(41.220, 41.222, -111.975, -111.973);
+Bicycle selectedBike;
 while (true)
 {
-    Console.Write("Arm the GT before simulating movement? (y/n): ");
+    Console.Write("Enter 1 or 2: ");
+    string? choice = Console.ReadLine()?.Trim();
+
+    if (choice == null) return;
+    if (choice == "1") { selectedBike = gt; break; }
+    if (choice == "2") { selectedBike = trek; break; }
+
+    Console.WriteLine("Please choose 1 or 2.");
+}
+
+var safeZone = new SafeZone(41.220, 41.222, -111.975, -111.973);
+
+while (true)
+{
+    Console.Write($"Arm the {selectedBike.Brand} {selectedBike.Model} before simulating movement? (y/n): ");
     string? answer = Console.ReadLine()?.Trim().ToLowerInvariant();
 
     if (answer == "y")
     {
-        gt.Arm();
+        selectedBike.Arm();
         break;
     }
 
     if (answer == "n")
     {
-        Console.WriteLine("The GT will stay disarmed.");
+        Console.WriteLine($"The {selectedBike.Brand} {selectedBike.Model} will stay disarmed.\n");
         break;
     }
 
@@ -50,17 +67,18 @@ if (File.Exists(filePath))
 
 ITracker tracker = new MovingTracker();
 GpsLocation firstLocation = await tracker.GetCurrentLocationAsync();
-bool wasinside = safeZone.IsInside(firstLocation.Latitude, firstLocation.Longitude);
+bool wasInside = safeZone.IsInside(firstLocation.Latitude, firstLocation.Longitude);
 
 GpsLocation currentLocation = await tracker.GetCurrentLocationAsync();
 bool isInside = safeZone.IsInside(currentLocation.Latitude, currentLocation.Longitude);
 
-if (ShouldRaiseAlert(gt.IsArmed, wasinside, isInside))
+if (AlertRule.ShouldRaiseAlert(selectedBike .IsArmed, wasInside, isInside))
 {
     Console.WriteLine();
     Console.WriteLine("BIKEGUARD SECURITY ALERT");
-    Console.WriteLine($"{gt.Brand} {gt.Model} has left the safe zone!");
-    var alert = new SecurityAlert(gt.Id, DateTime.Now, currentLocation);
+    Console.WriteLine($"{selectedBike.Brand} {selectedBike.Model} has left the safe zone!");
+    // Save the selected bike's name so the alert history can identify it on later runs.
+    var alert = new SecurityAlert(selectedBike.Id, DateTime.Now, currentLocation, $"{selectedBike.Brand} {selectedBike  .Model}");
     alertHistory.Add(alert);
     Console.WriteLine($"Detected at: {alert.DetectedAt:MMM d, yyyy h:mm:ss tt}\n");
 }
@@ -82,11 +100,7 @@ var recentAlerts = alertHistory
 
 foreach (var alert in recentAlerts)
 {
-    Console.WriteLine($"{alert.DetectedAt:g} | Bike {alert.BicycleId} | " +
+    string bikeName = alert.BicycleBrand ?? $"Bike {alert.BicycleId}";
+    Console.WriteLine($"{alert.DetectedAt:g} | {bikeName} | " +
                       $"GPS ({alert.Location.Latitude}, {alert.Location.Longitude})");
-}
-
-static bool ShouldRaiseAlert(bool isArmed, bool wasInside, bool isInside)
-{
-    return isArmed && wasInside && !isInside;
 }

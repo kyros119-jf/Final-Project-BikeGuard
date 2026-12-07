@@ -27,7 +27,7 @@
         {
             foreach (var bicycle in bicycles.Values)
             {
-                Console.WriteLine($"ID: {bicycle.Id}, Brand: {bicycle.Brand}, Model: {bicycle.Model}, Year: {bicycle.Year}, Armed: {bicycle.IsArmed}");
+                Console.WriteLine($"Brand: {bicycle.Brand}, Model: {bicycle.Model}, Year: {bicycle.Year}, Status: {bicycle.SecurityMode}");
             }
         }
     }

@@ -6,8 +6,8 @@ public class Bicycle
     public string Brand { get; set; }
     public string Model { get; set; }
     public int Year { get; set; }
-    public bool IsArmed { get; private set; }
-
+    public SecurityMode SecurityMode { get; private set; } = SecurityMode.Disarmed;
+    public bool IsArmed => SecurityMode == SecurityMode.Armed;
 
     public Bicycle(string brand, string model, int year)
     {
@@ -23,7 +23,7 @@ public class Bicycle
             Console.WriteLine("Bicycle is already armed.");
         else
         { 
-            IsArmed = true;
+            SecurityMode = SecurityMode.Armed;
             Console.WriteLine("Bicycle is now armed.");
         }       
     }
@@ -34,7 +34,7 @@ public class Bicycle
             Console.WriteLine("Bicycle is already disarmed.");
         else
         {
-            IsArmed = false;
+            SecurityMode = SecurityMode.Disarmed;
             Console.WriteLine("Bicycle is now disarmed.");
         }
     }
